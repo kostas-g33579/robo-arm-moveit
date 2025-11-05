@@ -1,0 +1,32 @@
+controller_list:
+  - name: fake_arm_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - base_rotation
+      - first_arm_rotation
+      - second_arm_rotation
+      - effector_base_rotation
+      - spherical_pitch
+  - name: fake_effector_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - effector_extension
+      - spherical_yaw
+      - spherical_pitch
+      - needle_extension
+  - name: fake_full_robot_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - base_rotation
+      - first_arm_rotation
+      - second_arm_rotation
+      - effector_base_rotation
+      - effector_extension
+      - spherical_yaw
+      - spherical_pitch
+      - needle_extension
+initial:  # Define initial robot poses per group
+  - group: arm
+    pose: home
+  - group: full_robot
+    pose: ready

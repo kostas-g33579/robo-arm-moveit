@@ -1,0 +1,11 @@
+moveit_setup_assistant_config:
+  URDF:
+    package: surgical_biopsy_robot
+    relative_path: urdf/surgical_biopsy_robot.urdf
+    xacro_args: ""
+  SRDF:
+    relative_path: config/surgical_biopsy_robot.srdf
+  CONFIG:
+    author_name: kostas-g33579
+    author_email: kplomari@gmail.com
+    generated_timestamp: 1759223250

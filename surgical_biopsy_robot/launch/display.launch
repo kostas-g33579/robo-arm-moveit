@@ -1,0 +1,18 @@
+<launch>
+  <!-- Load the URDF into the parameter server -->
+  <param name="robot_description" 
+         textfile="$(find surgical_biopsy_robot)/urdf/surgical_biopsy_robot.urdf" />
+
+  <!-- Start the robot state publisher -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher">
+    <param name="publish_frequency" value="50"/>
+  </node>
+
+  <!-- Start the joint state publisher with GUI -->
+  <node name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui">
+    <param name="rate" value="50"/>
+  </node>
+
+  <!-- Start RViz -->
+  <node name="rviz" pkg="rviz" type="rviz" required="true"/>
+</launch>
