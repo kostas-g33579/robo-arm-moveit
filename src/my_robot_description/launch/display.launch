@@ -1,0 +1,13 @@
+<launch>
+  <!-- Load robot model -->
+  <param name="robot_description" command="cat $(find my_robot_description)/urdf/my_robot.urdf" />
+  
+  <!-- Start robot state publisher -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+  
+  <!-- Start joint state publisher with GUI -->
+  <node name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" />
+  
+  <!-- Start RViz -->
+  <node name="rviz" pkg="rviz" type="rviz" required="true" />
+</launch>

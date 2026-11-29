@@ -1,0 +1,178 @@
+<?xml version="1.0"?>
+<robot name="robotic_arm">
+
+<!-- Base Link -->
+<link name="base_link">
+  <visual>
+    <geometry>
+      <cylinder radius="0.08" length="0.1"/>
+    </geometry>
+    <material name="grey">
+      <color rgba="0.5 0.5 0.5 1"/>
+    </material>
+  </visual>
+</link>
+
+<!-- Joint 1 Housing -->
+<link name="joint1_housing">
+  <visual>
+    <geometry>
+      <sphere radius="0.04"/>
+    </geometry>
+    <material name="dark_grey">
+      <color rgba="0.3 0.3 0.3 1"/>
+    </material>
+  </visual>
+</link>
+
+<!-- Link 1 (Upper arm) -->
+<link name="link1">
+  <visual>
+    <geometry>
+      <cylinder radius="0.03" length="0.3"/>
+    </geometry>
+    <material name="red">
+      <color rgba="0.8 0.2 0.2 1"/>
+    </material>
+  </visual>
+</link>
+
+<!-- Joint 2 Housing -->
+<link name="joint2_housing">
+  <visual>
+    <geometry>
+      <sphere radius="0.035"/>
+    </geometry>
+    <material name="dark_grey">
+      <color rgba="0.3 0.3 0.3 1"/>
+    </material>
+  </visual>
+</link>
+
+<!-- Intermediate Link for 2-DOF joint -->
+<link name="intermediate_link">
+  <visual>
+    <geometry>
+      <cylinder radius="0.02" length="0.05"/>
+    </geometry>
+    <material name="orange">
+      <color rgba="1.0 0.5 0.0 1"/>
+    </material>
+  </visual>
+</link>
+
+<!-- Joint 2b Housing -->
+<link name="joint2b_housing">
+  <visual>
+    <geometry>
+      <sphere radius="0.03"/>
+    </geometry>
+    <material name="dark_grey">
+      <color rgba="0.3 0.3 0.3 1"/>
+    </material>
+  </visual>
+</link>
+
+<!-- Link 2 (Forearm) -->
+<link name="link2">
+  <visual>
+    <origin xyz="0 0 0.125" rpy="0 0 0"/>
+    <geometry>
+      <cylinder radius="0.025" length="0.25"/>
+    </geometry>
+    <material name="green">
+      <color rgba="0.2 0.8 0.2 1"/>
+    </material>
+  </visual>
+</link>
+
+<!-- Joint 3 Housing -->
+<link name="joint3_housing">
+  <visual>
+    <geometry>
+      <sphere radius="0.03"/>
+    </geometry>
+    <material name="dark_grey">
+      <color rgba="0.3 0.3 0.3 1"/>
+    </material>
+  </visual>
+</link>
+
+<!-- Link 3 (Wrist/Tool holder) -->
+<link name="link3">
+  <visual>
+    <origin xyz="0 0 0.15" rpy="0 0 0"/>
+    <geometry>
+      <cylinder radius="0.02" length="0.3"/>
+    </geometry>
+    <material name="blue">
+      <color rgba="0.2 0.2 0.8 1"/>
+    </material>
+  </visual>
+</link>
+
+<!-- Joint 1 Housing Connection -->
+<joint name="joint1_housing_joint" type="fixed">
+  <parent link="base_link"/>
+  <child link="joint1_housing"/>
+  <origin xyz="0 0 0.05" rpy="0 0 0"/>
+</joint>
+
+<!-- Joint 1 (Base rotation) -->
+<joint name="joint1" type="revolute">
+  <parent link="joint1_housing"/>
+  <child link="link1"/>
+  <origin xyz="0 0 0.1" rpy="0 0 0"/>
+  <axis xyz="0 0 1"/>
+  <limit lower="-3.14" upper="3.14" effort="10" velocity="1"/>
+</joint>
+
+<!-- Joint 2 Housing Connection -->
+<joint name="joint2_housing_joint" type="fixed">
+  <parent link="link1"/>
+  <child link="joint2_housing"/>
+  <origin xyz="0 0 0.15" rpy="0 0 0"/>
+</joint>
+
+<!-- Joint 2a (Shoulder pitch) -->
+<joint name="joint2a" type="revolute">
+  <parent link="joint2_housing"/>
+  <child link="intermediate_link"/>
+  <origin xyz="0 0 0.035" rpy="0 0 0"/>
+  <axis xyz="0 1 0"/>
+  <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+</joint>
+
+<!-- Joint 2b Housing Connection -->
+<joint name="joint2b_housing_joint" type="fixed">
+  <parent link="intermediate_link"/>
+  <child link="joint2b_housing"/>
+  <origin xyz="0 0 0.025" rpy="0 0 0"/>
+</joint>
+
+<!-- Joint 2b (Shoulder roll) -->
+<joint name="joint2b" type="revolute">
+  <parent link="joint2b_housing"/>
+  <child link="link2"/>
+  <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+</joint>
+
+<!-- Joint 3 Housing Connection -->
+<joint name="joint3_housing_joint" type="fixed">
+  <parent link="link2"/>
+  <child link="joint3_housing"/>
+  <origin xyz="0 0 0.25" rpy="0 0 0"/>
+</joint>
+
+<!-- Joint 3 (Elbow pitch) -->
+<joint name="joint3" type="revolute">
+  <parent link="joint3_housing"/>
+  <child link="link3"/>
+  <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  <axis xyz="0 1 0"/>
+  <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+</joint>
+
+</robot>

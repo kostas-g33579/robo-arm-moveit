@@ -21,7 +21,7 @@ The end effector is the needle tip (`tool_tip`). A named `home` pose is defined 
 ## Repository layout
 
 - `src/surgical_robot_moveit_config`: MoveIt configuration generated with the MoveIt Setup Assistant (SRDF, joint limits, kinematics, OMPL, CHOMP and STOMP planner settings, controller configuration, launch files for RViz, Gazebo and joystick control).
-- `src/my_robot_description`: URDF package with the wall-mounted and floor-mounted robot models. See the note below.
+- `src/my_robot_description`: URDF package with the wall-mounted model (`surgical_robot_6dof.urdf`) and the floor-mounted variant.
 - `.devcontainer`: Ubuntu 20.04 container with ROS Noetic and GUI forwarding.
 - `*.tar.gz`: dated snapshots of working states (floor-mounted, 7-DOF, wall-mounted).
 
@@ -39,10 +39,6 @@ roslaunch surgical_robot_moveit_config demo.launch
 ```
 
 This opens RViz with MoveIt and fake controllers. Other launch files: `demo_gazebo.launch` (Gazebo), `joystick_control.launch` (joystick input), `setup_assistant.launch` (MoveIt Setup Assistant).
-
-## Note on the description package
-
-`src/my_robot_description` is currently recorded in this repository as an empty submodule reference, so a fresh clone does not contain the URDF files. They are included in the snapshot `surgical_robot_wall_mounted_working_20250627_233451.tar.gz` (`src/my_robot_description/urdf/surgical_robot_6dof.urdf` is the wall-mounted model).
 
 ## Status
 
